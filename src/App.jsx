@@ -102,6 +102,7 @@ function App() {
   const [view, setView] = useState("review");
   const [approved, setApproved] = useState(false);
   const [records, setRecords] = useState(seedHistory);
+  const [documentRecognised, setDocumentRecognised] = useState(true);
   // These helpers update editable structured data after the clerk reviews it.
   const update = (key, value) => setInvoice((x) => ({ ...x, [key]: value }));
   const updateLine = (index, value) =>
@@ -134,6 +135,7 @@ function App() {
   const totalsMatch =
     Math.abs(calculated + Number(invoice.vat) - Number(invoice.total)) < 0.01;
   const reasons = [
+    !documentRecognised && "Unable to verify this file as an invoice",
     !complete && "Missing required data",
     !totalsMatch && "Totals do not reconcile",
     duplicate && "Possible duplicate payment",
@@ -147,7 +149,24 @@ function App() {
     const matched = Object.keys(samples).find((key) =>
       file.name.toLowerCase().includes(key),
     );
-    if (matched) setInvoice(samples[matched]);
+    if (matched) {
+      setInvoice(samples[matched]);
+      setDocumentRecognised(true);
+    } else {
+      // Never retain data from a previous document when extraction fails.
+      // A real OCR service would return this result after inspecting the file.
+      setInvoice({
+        vendor: "",
+        invoiceNumber: "",
+        invoiceDate: "",
+        dueDate: "",
+        poNumber: "",
+        vat: 0,
+        total: 0,
+        lines: [],
+      });
+      setDocumentRecognised(false);
+    }
     setFileName(file.name);
     setUploaded(true);
     setApproved(false);
@@ -288,9 +307,11 @@ function App() {
                   <p>
                     {approved
                       ? "Review recorded. A separate authorised officer must approve payment."
-                      : isSafe
-                        ? "The required fields are present and invoice totals reconcile."
-                        : reasons.join(" · ")}
+                      : !documentRecognised
+                        ? "This file is not recognised as a supported invoice. Check the source document or upload a valid invoice."
+                        : isSafe
+                          ? "The required fields are present and invoice totals reconcile."
+                          : reasons.join(" · ")}
                   </p>
                 </div>
                 <button
@@ -331,11 +352,15 @@ function App() {
                   <div className="file-preview">
                     <div className="doc-page">
                       <div className="doc-brand">
-                        {invoice.vendor.toUpperCase()}
+                        {documentRecognised
+                          ? invoice.vendor.toUpperCase()
+                          : "DOCUMENT NOT VERIFIED"}
                         <br />
                         <small>SUPPLIER INVOICE</small>
                       </div>
-                      <div className="doc-title">INVOICE</div>
+                      <div className="doc-title">
+                        {documentRecognised ? "INVOICE" : "REVIEW"}
+                      </div>
                       <div className="doc-rule" />
                       <div className="doc-lines">
                         <span>Bill to: City Council</span>
