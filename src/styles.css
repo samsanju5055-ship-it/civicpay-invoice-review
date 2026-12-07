@@ -52,6 +52,12 @@
   font-size: 11px;
   margin-top: 12px;
 }
+.upload-error {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 600;
+}
 .trust-row {
   border-top: 1px solid #dfe5eb;
   margin-top: 43px;

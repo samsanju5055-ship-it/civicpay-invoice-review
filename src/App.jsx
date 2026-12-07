@@ -103,6 +103,7 @@ function App() {
   const [approved, setApproved] = useState(false);
   const [records, setRecords] = useState(seedHistory);
   const [documentRecognised, setDocumentRecognised] = useState(true);
+  const [uploadError, setUploadError] = useState("");
   // These helpers update editable structured data after the clerk reviews it.
   const update = (key, value) => setInvoice((x) => ({ ...x, [key]: value }));
   const updateLine = (index, value) =>
@@ -146,6 +147,15 @@ function App() {
   const upload = (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
+      setUploadError("Please upload an invoice as a PDF file.");
+      event.target.value = "";
+      return;
+    }
+    setUploadError("");
     const matched = Object.keys(samples).find((key) =>
       file.name.toLowerCase().includes(key),
     );
@@ -226,11 +236,12 @@ function App() {
           <input
             ref={inputRef}
             type="file"
-            accept=".pdf,image/*"
+            accept=".pdf,application/pdf"
             hidden
             onChange={upload}
           />
-          <small>PDF, JPG or PNG · No payment is created by this tool.</small>
+          {uploadError && <p className="upload-error">{uploadError}</p>}
+          <small>PDF only · No payment is created by this tool.</small>
           <div className="trust-row">
             <span>✓ Editable extraction</span>
             <span>✓ Duplicate-risk checks</span>
@@ -353,17 +364,20 @@ function App() {
                       className="link-button"
                       onClick={() => inputRef.current?.click()}
                     >
-                      ↑ Replace file
+                      ↑ Upload new file
                     </button>
                     <input
                       ref={inputRef}
                       type="file"
-                      accept=".pdf,image/*"
+                      accept=".pdf,application/pdf"
                       hidden
                       onChange={upload}
                     />
                   </div>
                   <div className="file-preview">
+                    {uploadError && (
+                      <p className="upload-error">{uploadError}</p>
+                    )}
                     <div className="doc-page">
                       <div className="doc-brand">
                         {documentRecognised
