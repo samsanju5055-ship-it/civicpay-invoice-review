@@ -269,6 +269,20 @@ function App() {
         </div>
       </aside>
       <main>
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          <button
+            className={view === "review" ? "active" : ""}
+            onClick={() => setView("review")}
+          >
+            Invoice review
+          </button>
+          <button
+            className={view === "history" ? "active" : ""}
+            onClick={() => setView("history")}
+          >
+            Invoice history <span>{records.length}</span>
+          </button>
+        </nav>
         <header className="topbar">
           <div>
             <p className="crumb">

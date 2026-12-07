@@ -404,6 +404,9 @@ button {
   font-size: 12px;
   line-height: 1.35;
 }
+.mobile-nav {
+  display: none;
+}
 .user small {
   color: #788598;
 }
@@ -887,6 +890,37 @@ button {
 @media (max-width: 640px) {
   .sidebar {
     display: none;
+  }
+  .mobile-nav {
+    display: flex;
+    background: var(--navy);
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .mobile-nav button {
+    flex: 1;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #c8d8e9;
+    padding: 9px 7px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .mobile-nav button.active {
+    background: #244767;
+    color: #fff;
+  }
+  .mobile-nav span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    margin-left: 3px;
+    border-radius: 10px;
+    background: #608bb5;
+    color: #fff;
+    font-size: 9px;
   }
   .topbar {
     height: 76px;
