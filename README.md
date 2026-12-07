@@ -1,4 +1,4 @@
-# The Invoice That Almost Got Paid: Your Name
+# The Invoice That Almost Got Paid: Ramaiah Sanjeev
 
 ## The problem, in my words
 
@@ -103,8 +103,10 @@ No supplier data is sent to an AI provider in this browser-only prototype.
 - Support scans, multi-page documents, credit notes and supplier-name matching.
 - Add automated unit, integration and accessibility tests with council-provided anonymised fixtures.
 
-## Demo: add a 3-5 minute video link here
+## Demo: [Live CivicPay prototype](https://civicpay-invoice-review.vercel.app/)
 
 GitHub repository: [civicpay-invoice-review](https://github.com/samsanju5055-ship-it/civicpay-invoice-review)
 
-Add the deployed Vercel link here once deployment is complete.
+Live deployment: [https://civicpay-invoice-review.vercel.app/](https://civicpay-invoice-review.vercel.app/)
+
+Live demo video recording: https://drive.google.com/file/d/1HlyFPeoiUmCFA8ie44v1LT8OzbDtmNEN/view?usp=sharing
